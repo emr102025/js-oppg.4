@@ -26,44 +26,61 @@ deleteBtn.addEventListener("click", () => {
 });
 
 //Lage en add button som tar inn og lagrer informasjonen gitt i input field
+//Sett i addeventlistner, for at den skal lytte etter klikk
 addBtn.addEventListener("click", () => {
+  if (inputElement.value === "") {
+    return "Input is empty"; // stopper funksjonen fra å gi tomme elementer plass i listen
+  }
   myList.push(inputElement.value);
-  // Clear out the input field
+  //Tømme input field etter hver gang man klikker på knappen
   inputElement.value = "";
-  //Call the renderLeads() function
+  //Kaller på renderItems som er funksjonen liste elementene skal inn i
   renderItems();
 });
-addBtn.addEventListener("keydown", (e) => {
+inputElement.addEventListener("keydown", (e) => {
+  //Bruker en if statment for å spesifikt lete etter en key på tastaturet (Enter)
   if (e.key === "Enter" || e.key === 13) {
     e.preventDefault();
-    e.stopPropagation();
+    if (inputElement.value === "") {
+      return "Input is empty"; // stopper funksjonen fra å gi tomme elementer plass i listen
+    }
     myList.push(inputElement.value);
-    // Clear out the input field
+    // Tømme input field etter hver gang man klikker på knappen
     inputElement.value = "";
-    //Call the renderLeads() function
+    //Kaller på renderItems som er funksjonen liste elementene skal inn i
     renderItems();
   }
 });
-//renderLeads() function
+//Lage en funksjon som tar inn informasjonen fra input field, og plasserer den.
 function renderItems() {
-  //lage en variabel for å holde liste elementene
+  //Lage en variabel for å holde liste elementene
   let listItems = "";
   //Log out the items in the myList array using a for loop
   for (let i = 0; i < myList.length; i++) {
-    //Add the item to the listItems variable
+    //Legge til input data til listItems og sette de oppi en punkt liste.
     listItems += "<li>" + myList[i] + "</li>";
   }
-  //Render the listItems inside the unordered list using ulEl.innerHTML
+  //La inn en if statment som stopper å adde elementer til listen etter 12. Da er det ikke mer plass
+  if (myList.length > 12) {
+    return "You can have max 12 elements.";
+  }
+  //Gjengi listeelementene inni ul listen ved å brukte .innerHTML. For å kunne hente data fra HTML
   listElement.innerHTML = listItems;
 }
 
+//EKSEMPEL: skrevet en to-do list i html. Nå skal jeg lage den om til en Christmas Wishlist.
 //Her bytter jeg navn på skjemaet, da jeg ønsket å lage en ønskeliste.
 //Her kan man endre liste navnene til det man ønsker ett skjema om, kanskje en handleliste?
 listName.textContent = "My Christmas Wishlist";
 addBtn.textContent = "Add Wish";
 deleteBtn.textContent = "Delete Wishlist";
-
-//Skifter farge på bakgrunn
-//.style.background = "blue";
-//skifter farge på tekst
-//.style.color = "blue";
+listName.style.color = "#780000";
+inputElement.style.background = "#f1e8df";
+inputElement.style.borderColor = "#780000";
+addBtn.style.background = "#f1e8df";
+addBtn.style.borderColor = "#780000";
+addBtn.style.color = "#000000";
+deleteBtn.style.background = "#f1e8df";
+deleteBtn.style.borderColor = "#780000";
+deleteBtn.style.color = "#000000";
+//Kommenter ut dette så ser du det orginale designet :)

@@ -5,22 +5,47 @@
 
 body {
   font-family: fantasy;
+  background-image: url("./background.jpg");
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+  height: 500px;
 }
 
-#wishlist-form {
+#list-form {
   display: flex;
   justify-content: center;
   align-items: center;
   text-align: center;
-  margin-top: 200px;
+  margin: 200px 0px;
 }
 #list-name {
   font-size: 30px;
+  color: #3e4a3e;
+}
+#input-element {
+  width: 250px;
+  height: 30px;
+  background-color: #f7f5ef;
+  border: #5a7d5a solid 2px;
+  border-radius: 10px;
 }
 
 #list-element {
   height: 300px;
   width: 300px;
   list-style-type: circle;
-  margin-left: 20px;
+  color: black;
+  background-color: #f7f5efa9;
+  margin: 10px;
+  letter-spacing: 2px;
+}
+button {
+  padding: 5px 30px;
+  margin-inline: 5px;
+  background-color: #8ba888;
+  border: #4f6e4f solid 2px;
+  border-radius: 10px;
+  color: white;
+  letter-spacing: 2px;
 }
