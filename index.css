@@ -1,0 +1,26 @@
+* {
+  margin: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: fantasy;
+}
+
+#wishlist-form {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  margin-top: 200px;
+}
+#list-name {
+  font-size: 30px;
+}
+
+#list-element {
+  height: 300px;
+  width: 300px;
+  list-style-type: circle;
+  margin-left: 20px;
+}
